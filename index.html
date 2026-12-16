@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Inventory & Sales Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📦 Smart Inventory</h1>
+  <nav>
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="products">Products</button>
+    <button data-view="sale">New Sale</button>
+    <button data-view="history">Sales History</button>
+  </nav>
+</header>
+<main>
+  <section id="dashboard" class="view active">
+    <h2>Dashboard</h2>
+    <div class="cards" id="cards"></div>
+    <h3>Low / Out of Stock</h3>
+    <div id="lowList"></div>
+  </section>
+
+  <section id="products" class="view">
+    <h2>Products</h2>
+    <form id="pform" class="panel grid" novalidate>
+      <input type="hidden" id="editId">
+      <label>Product ID<input id="pid" placeholder="PRD-001"></label>
+      <label>Name<input id="pname" placeholder="Wireless Mouse"></label>
+      <label>Category<input id="pcat" placeholder="Electronics"></label>
+      <label>Purchase Price (PKR)<input id="ppur" type="number" step="0.01"></label>
+      <label>Selling Price (PKR)<input id="psel" type="number" step="0.01"></label>
+      <label>Quantity<input id="pqty" type="number" step="1"></label>
+      <label>Min Stock<input id="pmin" type="number" step="1"></label>
+      <div class="actions">
+        <button class="primary" type="submit" id="psubmit">Add Product</button>
+        <button type="button" id="pcancel" hidden>Cancel Edit</button>
+      </div>
+      <p id="perr" class="error"></p>
+    </form>
+    <div class="toolbar">
+      <input id="psearch" placeholder="Search by name or ID...">
+      <select id="pcatf"></select>
+      <select id="psort">
+        <option value="name">Sort: Name</option>
+        <option value="selling">Sort: Selling Price</option>
+        <option value="qty">Sort: Quantity</option>
+      </select>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Buy</th><th>Sell</th><th>Qty</th><th>Min</th><th>Status</th><th></th></tr></thead>
+      <tbody id="ptable"></tbody>
+    </table></div>
+    <p id="pempty" class="empty" hidden>No products found. Add your first product above.</p>
+    <p class="total" id="invValue"></p>
+  </section>
+
+  <section id="sale" class="view">
+    <h2>New Sale</h2>
+    <div class="split">
+      <div>
+        <input id="ssearch" placeholder="Search products...">
+        <div id="slist" class="plist"></div>
+      </div>
+      <div class="panel">
+        <h3>Cart</h3>
+        <div id="cart"></div>
+        <div id="totals"></div>
+        <div class="actions">
+          <button class="primary" id="checkout">Checkout</button>
+          <button id="clearCart">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="view">
+    <h2>Sales History</h2>
+    <div class="toolbar">
+      <input id="hsearch" placeholder="Search by Sale ID...">
+      <input id="hdate" type="date">
+      <button id="hclear">Clear filters</button>
+    </div>
+    <div id="hlist"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
