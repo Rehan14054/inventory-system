@@ -1,4 +1,4 @@
-# Smart Inventory & Sales Management System
+git status# Smart Inventory & Sales Management System
 
 A browser-based inventory and sales app for a small shop. Built with HTML, CSS and vanilla JavaScript only.
 
